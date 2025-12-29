@@ -90,17 +90,17 @@
             <v-icon size="22">mdi-phone</v-icon>
           </span>
           <input
-            v-model.trim="formData.phone_number"
+            v-model="formData.phone_number"
             type="tel"
             :placeholder="layout.register.phone.label"
-            v-mask="['(##) ####-####', '(##) #####-####']"
             :style="layout.modals.modaLogin.fieldInput"
             autocomplete="tel"
+            @input="formatPhone"
           />
         </label>
         <p v-if="formErrors.phone_number" class="error-text">{{ formErrors.phone_number }}</p>
 
-        <!-- CPF/CNPJ -->
+        <!-- CPF -->
         <label
           v-if="!formData.company && layout.register.cpf.show"
           class="mt-3"
@@ -111,15 +111,17 @@
             <v-icon size="22">mdi-card-account-details-outline</v-icon>
           </span>
           <input
-            v-model.trim="formData.cpf_cnpj"
+            v-model="formData.cpf_cnpj"
             type="text"
             :placeholder="layout.register.cpf.label"
-            v-mask="'###.###.###-XX'"
             :style="layout.modals.modaLogin.fieldInput"
             inputmode="numeric"
+            @input="formatCPF"
+            maxlength="14"
           />
         </label>
 
+        <!-- CNPJ -->
         <label
           v-if="formData.company && layout.register.cnpj.show"
           class="mt-3"
@@ -130,12 +132,13 @@
             <v-icon size="22">mdi-card-account-details-outline</v-icon>
           </span>
           <input
-            v-model.trim="formData.cpf_cnpj"
+            v-model="formData.cpf_cnpj"
             type="text"
             :placeholder="layout.register.cnpj.label"
-            v-mask="'##.###.###/####-XX'"
             :style="layout.modals.modaLogin.fieldInput"
             inputmode="numeric"
+            @input="formatCNPJ"
+            maxlength="18"
           />
         </label>
         <p v-if="formErrors.cpf_cnpj" class="error-text">{{ formErrors.cpf_cnpj }}</p>
@@ -197,7 +200,7 @@
             autocomplete="email"
             :placeholder="layout.register.email.label"
             :style="layout.modals.modaLogin.fieldInput"
-            @keyup="forceLowerMail(formData.email)"
+            @keyup="forceLowerMail"
           />
         </label>
         <p v-if="formErrors.email" class="error-text">{{ formErrors.email }}</p>
@@ -347,25 +350,69 @@ export default {
       return (value || "").replace(/\D/g, "");
     },
 
+    formatPhone(event) {
+      let value = event.target.value.replace(/\D/g, "");
+      
+      if (value.length > 11) {
+        value = value.substring(0, 11);
+      }
+      
+      if (value.length <= 10) {
+        // Formato (99) 9999-9999
+        value = value.replace(/^(\d{2})(\d{4})(\d{4})$/, "($1) $2-$3");
+      } else if (value.length === 11) {
+        // Formato (99) 99999-9999
+        value = value.replace(/^(\d{2})(\d{5})(\d{4})$/, "($1) $2-$3");
+      }
+      
+      this.formData.phone_number = value;
+    },
+
+    formatCPF(event) {
+      let value = event.target.value.replace(/\D/g, "");
+      
+      if (value.length > 11) {
+        value = value.substring(0, 11);
+      }
+      
+      if (value.length <= 11) {
+        value = value.replace(/^(\d{3})(\d{3})(\d{3})(\d{2})$/, "$1.$2.$3-$4");
+      }
+      
+      this.formData.cpf_cnpj = value;
+    },
+
+    formatCNPJ(event) {
+      let value = event.target.value.replace(/\D/g, "");
+      
+      if (value.length > 14) {
+        value = value.substring(0, 14);
+      }
+      
+      if (value.length <= 14) {
+        value = value.replace(/^(\d{2})(\d{3})(\d{3})(\d{4})(\d{2})$/, "$1.$2.$3/$4-$5");
+      }
+      
+      this.formData.cpf_cnpj = value;
+    },
+
     buildPayload() {
       const isCompany = !!this.formData.company;
 
       const payload = {
-        company: isCompany, // aqui garante que vai false/true
+        company: isCompany,
         fantasy_name: (this.formData.fantasy_name || "").trim(),
         phone_number: this.onlyDigits(this.formData.phone_number),
         cpf_cnpj: this.onlyDigits(this.formData.cpf_cnpj),
         birthday: this.formData.birthday || null,
         gender: this.formData.gender || null,
-        email: (this.formData.email || "").trim(),
+        email: (this.formData.email || "").trim().toLowerCase(),
         password: this.formData.password,
         password_confirmation: this.formData.password_confirmation
       };
 
       if (isCompany) {
         payload.social_name = (this.formData.social_name || "").trim();
-        // Se tiver esse ID fixo vindo do layout/config, usa ele.
-        // Se não, remove essa linha ou ajusta.
         payload.company_id = this.config?.company_id || 38;
       }
 
@@ -392,8 +439,10 @@ export default {
       this.closeRegisterModal();
     },
 
-    forceLowerMail(value) {
-      if (value) this.formData.email = value.toLowerCase();
+    forceLowerMail() {
+      if (this.formData.email) {
+        this.formData.email = this.formData.email.toLowerCase();
+      }
     },
 
     validate() {

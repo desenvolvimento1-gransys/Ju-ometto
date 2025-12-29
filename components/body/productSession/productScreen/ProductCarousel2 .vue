@@ -36,7 +36,7 @@
         <div class="header-section">
           <div class="text-content mb-3">
             <!-- <div class="title-badge">LANÇAMENTOS</div> -->
-            <h1 class="main-title">Últimos pares</h1>
+            <h1 class="main-title">Últimos Peças</h1>
             <p class="subtitle">Descubra os sapatos mais amados da Ju Ometto.</p>
 
           </div>
@@ -178,7 +178,7 @@ export default {
       }
 
       return {
-        image: "https://i.ibb.co/jk7r12sX/moda-de-homens-bonitos-em-fundo-de-madeira.jpg",
+        image: "https://i.ibb.co/wF5P7htZ/Captura-de-tela-de-2025-12-29-12-59-34.png",
         title: "Últimas Peças",
         subtitle: "conforto e estilo todo dia",
         route: "/busca/sale",

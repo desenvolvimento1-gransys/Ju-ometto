@@ -50,12 +50,12 @@ export default {
       type: Array,
       default: () => [
          {
-          image: "https://i.ibb.co/B2jPXsL9/conceito-de-maquete-de-camisa-com-roupas-simples.jpg",
-          categoryName: "Camisas",
-          route: "/busca/calCados/camisas",
+          image: "https://i.ibb.co/Gf3SLg06/Captura-de-tela-de-2025-12-29-12-56-19.png",
+          categoryName: "Blusas",
+          route: "/busca/calCados/blusas",
         },
         {
-          image: "https://i.ibb.co/B29KVv9W/mulher-vestindo-vestido-de-verao.jpg",
+          image: "https://i.ibb.co/gMCkRf53/Captura-de-tela-de-2025-12-29-12-53-45.png",
           categoryName: "Vestidos",
           route: "/busca/calCados/vestidos",
         },
@@ -65,7 +65,7 @@ export default {
           route: "/busca/calCados/saltos",
         },
         {
-          image: "https://i.ibb.co/pvvdP6Dd/perto-da-senhora-de-vestido-preto-com-pulseira-de-couro-elegante-em-pe-ao-ar-livre-moda-feminina.jpg",
+          image: "https://i.ibb.co/60KPm2rH/Captura-de-tela-de-2025-12-29-12-51-52.png",
           categoryName: "Cintos",
           route: "/busca/acessorios/cintos",
         },
