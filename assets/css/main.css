@@ -1,0 +1,13 @@
+.no-decoration {
+    text-decoration: none !important;
+}
+
+.no-margin {
+    margin: 0px !important;
+    padding: 0px !important;
+}
+
+body {
+    overflow-x: hidden;
+    font-family: 'Lexend', sans-serif;
+}
