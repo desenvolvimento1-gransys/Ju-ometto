@@ -46,6 +46,10 @@ const SET_SECTIONNAME = (state, obj) => {
     state.sectionName = obj
 }
 
+const SET_SUBTITLE = (state, obj) => {
+    state.subtitle = obj
+}
+
 const SET_LOADEDSEARCH = (state, obj) => {
     state.loadedSearch = obj
 }
@@ -67,5 +71,6 @@ export default {
     SET_SELECTEDSIZES,
     SET_SELECTEDCOLORS,
     SET_SECTIONNAME,
+    SET_SUBTITLE,
     SET_LOADEDSEARCH
 }

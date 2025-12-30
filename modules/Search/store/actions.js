@@ -26,22 +26,40 @@ const callSearch = function ({ commit }, payload) {
 }
 
 const getSearchParams = function ({ commit }) {
-  let result = null;
   let data = $nuxt.$store.state.Settings.routeSearchSettings
-  // console.log(data);
-  if ($nuxt.$route.path == '/') {
+
+  if ($nuxt.$route.path === '/') {
     return $nuxt.$store.state.Settings.home.searchParams
+  }
+
+  let path = $nuxt.$route.path.replace('/busca', '')
+  path = path.replace(/\/$/, '')
+
+  const segments = path.split('/').filter(Boolean)
+  // ['blusas', 't-shirt']
+
+  const categoria = segments[0] || null
+  const subCategoria = segments[1] || null
+
+  const result = data.find(route => route.route === `/${categoria}`)
+
+  if (!result) return null
+
+  commit('SET_SECTIONNAME', result.name)
+
+  // 👉 SETA O SUBTÍTULO
+  if (subCategoria) {
+    commit('SET_SUBTITLE', subCategoria.replace('-', ' '))
   } else {
-    let path = $nuxt.$route.path.replace('/busca', '')
-    if ((path.substr(path.length - 1)) == '/') {
-      path = path.slice(0, -1)
-    }
-    result = data.filter(route => route.route == path)
-    commit('SET_SECTIONNAME', result[0].name)
-    return result[0].params
+    commit('SET_SUBTITLE', null)
+  }
+
+  return {
+    ...result.params,
+    categoria,
+    subCategoria
   }
 }
-
 const defaultSearch = function ({ commit }, params) {
   $nuxt.$nextTick(() => {
     $nuxt.$loading.start()

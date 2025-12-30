@@ -11,5 +11,6 @@ export default () => ({
     selectedSizes: [],
     selectedColors: [],
     sectionName: null,
+    subtitle:null,
     loadedSearch: false
 })

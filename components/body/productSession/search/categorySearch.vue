@@ -9,7 +9,7 @@
             <v-img :src="randomCategoryImg" height="160" class="category-img">
               <div class="overlay-category">
                 <h2 class="overlay-title">{{ sectionName }}</h2>
-                <p class="overlay-subtitle">{{ subtitle }}</p>
+                <p class="overlay-subtitle mb-0">{{ subtitle }}</p>
               </div>
             </v-img>
           </v-card>
@@ -66,7 +66,7 @@ export default {
     }
   },
   computed: {
-    ...mapState("Search", ["list", "sectionName", "colors"]),
+    ...mapState("Search", ["list", "sectionName","subtitle", "colors"]),
     ...mapState("Product", ["selectedItemModal","modalFast"]),
     ...mapState("Layouts", ["layout"]),
     ...mapState("Utils", ["spinner"]),

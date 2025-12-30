@@ -1,7 +1,7 @@
 <template>
   <div class="filters-wrapper">
     <v-row no-gutters>
-      <v-col class="pr-2" cols="6" md="12">
+      <v-col class="pr-2 pr-sm-0" cols="6" md="12">
         <div class="filter-bar mb-4">
           <!-- Tamanho -->
           <v-menu
@@ -57,7 +57,7 @@
         </div>
       </v-col>
 
-      <v-col class="pl-2" md="12" cols="6">
+      <v-col class="pl-2 pl-sm-0" md="12" cols="6">
         <div class="filter-bar">
           <!-- Cor -->
           <v-menu
