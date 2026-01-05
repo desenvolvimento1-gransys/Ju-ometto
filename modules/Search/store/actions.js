@@ -60,20 +60,69 @@ const getSearchParams = function ({ commit }) {
     subCategoria
   }
 }
+
 const defaultSearch = function ({ commit }, params) {
   $nuxt.$nextTick(() => {
     $nuxt.$loading.start()
   })
+  
   if (!params) {
     params = getSearchParams({ commit })
   }
+  
+  console.log('🔍 Params iniciais:', params)
+  
   let payload = {
-    ...params,
     company_id: storeId,
   }
-  if (!params.items_per_page) {
+  
+  // Define itens por página
+  if (!params || !params.items_per_page) {
     payload.items_per_page = itensPerPage
   }
+  
+  // VERIFICA SE TEM GRUPO
+  const hasGroup = params && params.group_name && params.group_name.trim() !== ''
+  
+  if (hasGroup) {
+    console.log('🎯 DETECTADO GRUPO:', params.group_name, '- Removendo categorias')
+    
+    // Payload apenas com grupo (sem categorias)
+    payload = {
+      ...payload,
+      group: params.group_name,
+      group_name: params.group_name,
+      // Copia outros campos úteis
+      ...(params.definition_name && { definition_name: params.definition_name }),
+      ...(params.kids !== undefined && { kids: params.kids }),
+      ...(params.only_sale !== undefined && { only_sale: params.only_sale }),
+      ...(params.items_per_page && { items_per_page: params.items_per_page })
+    }
+    
+    // Adiciona categoria APENAS se for realmente necessário
+    // Mas o grupo tem prioridade
+    if (params.categoria && params.categoria !== params.group_name) {
+      payload.categoria = params.categoria
+      console.log('ℹ️  Categoria mantida (não conflita com grupo):', params.categoria)
+    }
+    
+  } else {
+    // SEM GRUPO: mantém lógica normal
+    console.log('📝 Sem grupo - Mantendo todos os params')
+    
+    if (params) {
+      payload = { ...payload, ...params }
+      
+      // Ainda adiciona group se existir
+      if (params.group_name) {
+        payload.group = params.group_name
+      }
+    }
+  }
+  
+  console.log('📤 Payload final enviado:', payload)
+  
+  // Restante do código (filtros, chamada API, etc.)
   let data = $nuxt.$store.state.Search.list
   if ($nuxt.$store.state.Search.selectedSizes) {
     data = []
@@ -86,6 +135,7 @@ const defaultSearch = function ({ commit }, params) {
 
   axios.post(`${baseApiUrl + defaultPath}default-search`, payload)
     .then(res => {
+      console.log('✅ Busca concluída. Itens:', res.data.data?.length || 0)
       data.push(...res.data.data)
       if (data < 1) {
         commit('SET_SMILE', true)

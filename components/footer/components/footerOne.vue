@@ -4,12 +4,19 @@
 
     <v-container style="max-width: 1600px; margin: 0 auto">
       <v-row justify="center" class="footer-grid">
-        <!-- Pagamentos -->
-        <v-col align="center" cols="12" md="3" lg="2" xl="3">
-          <span :style="layout.footer.titleStyle">Pagamentos</span>
+          <!-- Institucional -->
+        <v-col :align="align" class="text-center" cols="12" sm="6" md="3">
+          <span class="text-center" :style="layout.footer.titleStyle">Institucional</span>
           <hr class="sep" />
-          <payment-div />
+          <p class="m0 text-center">
+            <span v-for="(item, index) in layout.footer.institucionalList" :key="index">
+              <a :style="item.style" :href="item.route">{{ item.name }}</a>
+              <br />
+            </span>
+          </p>
         </v-col>
+
+       
 
         <!-- Contato -->
         <v-col :align="align" class="text-center" cols="12" sm="6" md="3">
@@ -24,16 +31,11 @@
           </p>
         </v-col>
 
-        <!-- Institucional -->
-        <v-col :align="align" class="text-center" cols="12" sm="6" md="3">
-          <span class="text-center" :style="layout.footer.titleStyle">Institucional</span>
+       <!-- Pagamentos -->
+        <v-col align="center" cols="12" md="3" lg="2" xl="3">
+          <span :style="layout.footer.titleStyle">Pagamentos</span>
           <hr class="sep" />
-          <p class="m0 text-center">
-            <span v-for="(item, index) in layout.footer.institucionalList" :key="index">
-              <a :style="item.style" :href="item.route">{{ item.name }}</a>
-              <br />
-            </span>
-          </p>
+          <payment-div />
         </v-col>
 
         <!-- Logo + redes -->

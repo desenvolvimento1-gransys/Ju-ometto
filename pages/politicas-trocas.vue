@@ -51,7 +51,7 @@
                       href="mailto:calcadosJu Ometto@gmail.com"
                       style="text-decoration: none; color: black;"
                     >
-                      calcadosJu Ometto@gmail.com
+                     juometto77@yahoo.com
                     </a>;
                   </li>
                   <li>Você receberá o reembolso total do valor pago, incluindo o frete;</li>
